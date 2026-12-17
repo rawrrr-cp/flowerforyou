@@ -1,0 +1,763 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Garden For You 🌷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #e99aad;
+  --dark-pink: #c86e87;
+  --cream: #fff9f4;
+  --text: #78545d;
+  --soft: #ffe9ed;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: var(--dark-pink);
+}
+
+.nav-text {
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  padding: 100px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 20%, #fff 0, transparent 25%),
+    radial-gradient(circle at 85% 70%, #ffe0e7 0, transparent 30%),
+    linear-gradient(135deg, #fff5f1, #ffeaf0);
+}
+
+.hero-label {
+  background: white;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--dark-pink);
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px #e9b5c330;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 8vw, 85px);
+  line-height: 1.15;
+  color: #c86e87;
+}
+
+.hero h1 span {
+  font-style: italic;
+  color: #e69aab;
+}
+
+.hero-description {
+  max-width: 500px;
+  line-height: 1.9;
+  font-size: 15px;
+  margin-top: 25px;
+  color: #96747c;
+}
+
+.hero-flowers {
+  font-size: clamp(40px, 7vw, 65px);
+  margin: 30px 0;
+  animation: floating 3s ease-in-out infinite;
+}
+
+.primary-btn {
+  border: none;
+  padding: 16px 32px;
+  background: #d98299;
+  color: white;
+  border-radius: 50px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #d9829940;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-5px);
+  background: #c86e87;
+  box-shadow: 0 12px 25px #d9829950;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 25px;
+  font-size: 12px;
+  color: #bb8995;
+  letter-spacing: 2px;
+}
+
+/* SECTION */
+
+section {
+  padding: 100px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading small {
+  color: var(--pink);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  color: #bd7186;
+  margin: 12px 0;
+}
+
+.section-heading p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #a28389;
+}
+
+/* FLOWER CARDS */
+
+.flower-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  max-width: 1050px;
+  margin: auto;
+  gap: 25px;
+}
+
+.flower-card {
+  background: white;
+  border: 1px solid #f7e5e7;
+  border-radius: 22px;
+  padding: 35px 22px;
+  text-align: center;
+  transition: .4s;
+  box-shadow: 0 8px 30px #e9b5c318;
+}
+
+.flower-card:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  box-shadow: 0 15px 35px #e9b5c340;
+}
+
+.flower-icon {
+  font-size: 65px;
+  margin-bottom: 18px;
+  display: block;
+  transition: .3s;
+}
+
+.flower-card:hover .flower-icon {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.flower-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: #c86e87;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.flower-card p {
+  color: #a28389;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* QUOTE */
+
+.quote-section {
+  background: #fff0f2;
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.quote-section .big-heart {
+  font-size: 40px;
+  margin-bottom: 20px;
+  animation: heartbeat 1.5s infinite;
+}
+
+.quote-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 42px);
+  color: #c86e87;
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.quote-section p {
+  margin-top: 20px;
+  color: #a28389;
+  font-size: 13px;
+}
+
+/* LETTER */
+
+.letter-section {
+  background: #fffaf6;
+  text-align: center;
+}
+
+.letter-card {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  border-radius: 25px;
+  padding: 50px 35px;
+  box-shadow: 0 10px 40px #e9b5c330;
+  border: 1px solid #f8e5e8;
+}
+
+.letter-icon {
+  font-size: 65px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.letter-card h2 {
+  font-family: 'Playfair Display', serif;
+  color: #c86e87;
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.letter-card p {
+  color: #a28389;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.letter-content {
+  display: none;
+  margin-top: 25px;
+  padding: 25px;
+  background: #fff4f5;
+  border-radius: 18px;
+  line-height: 2;
+  text-align: left;
+  animation: appear .6s ease;
+}
+
+.letter-content.show {
+  display: block;
+}
+
+.signature {
+  text-align: right;
+  color: #c86e87;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* FINAL */
+
+.final-section {
+  text-align: center;
+  background: linear-gradient(135deg, #ffeaf0, #fff7ef);
+}
+
+.final-section h2 {
+  font-family: 'Playfair Display', serif;
+  color: #c86e87;
+  font-size: 40px;
+  margin: 20px 0;
+}
+
+.final-section p {
+  max-width: 500px;
+  margin: auto;
+  line-height: 1.9;
+  color: #96747c;
+}
+
+.final-flowers {
+  font-size: 55px;
+  margin: 30px 0;
+}
+
+/* FOOTER */
+
+footer {
+  background: #f9dce3;
+  padding: 30px;
+  text-align: center;
+  color: #a36d7b;
+  font-size: 12px;
+  line-height: 2;
+}
+
+/* FLOATING PETALS */
+
+.petal {
+  position: fixed;
+  top: -40px;
+  z-index: 20;
+  pointer-events: none;
+  animation: falling linear forwards;
+}
+
+@keyframes falling {
+  to {
+    transform: translateY(110vh) rotate(500deg);
+    opacity: 0;
+  }
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+  nav {
+    padding: 20px;
+  }
+
+  .nav-text {
+    font-size: 10px;
+  }
+
+  section {
+    padding: 75px 20px;
+  }
+
+  .flower-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .flower-card {
+    padding: 25px 12px;
+  }
+
+  .flower-icon {
+    font-size: 48px;
+  }
+
+  .flower-card h3 {
+    font-size: 18px;
+  }
+
+  .flower-card p {
+    font-size: 11px;
+  }
+
+  .letter-card {
+    padding: 35px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+  <div class="logo">♡ little garden</div>
+  <div class="nav-text">MADE WITH LOVE 🌷</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+
+  <div class="hero-label">
+    ✿ A LITTLE SOMETHING FOR YOU ✿
+  </div>
+
+  <h1>
+    A Little Garden<br>
+    <span>For You.</span>
+  </h1>
+
+  <p class="hero-description">
+    Hai, kamu! ♡<br>
+    Aku punya sesuatu kecil yang ingin aku tunjukkan.
+    Bukan sesuatu yang mewah, hanya sebuah taman
+    kecil yang dibuat khusus untukmu.
+  </p>
+
+  <div class="hero-flowers">
+    🌷 🌸 🌼 🌹
+  </div>
+
+  <button class="primary-btn"
+    onclick="goToGarden()">
+    Open Your Garden ♡
+  </button>
+
+  <div class="scroll-hint">
+    SCROLL A LITTLE ↓
+  </div>
+
+</header>
+
+<!-- FLOWER GALLERY -->
+
+<section id="garden">
+
+  <div class="section-heading">
+    <small>THE FLOWER COLLECTION</small>
+    <h2>Flowers For You 🌷</h2>
+    <p>
+      Kalau aku bisa memberikan seluruh bunga di dunia,
+      mungkin semuanya masih belum cukup.
+      <br>
+      Tapi untuk sekarang, terimalah taman kecil ini.
+    </p>
+  </div>
+
+  <div class="flower-grid">
+
+    <div class="flower-card">
+      <span class="flower-icon">🌹</span>
+      <h3>Rose</h3>
+      <p>
+        Untuk kasih sayang yang selalu tumbuh,
+        meskipun waktu terus berjalan.
+      </p>
+    </div>
+
+    <div class="flower-card">
+      <span class="flower-icon">🌷</span>
+      <h3>Tulip</h3>
+      <p>
+        Untuk kebahagiaan sederhana
+        yang selalu ingin aku lihat darimu.
+      </p>
+    </div>
+
+    <div class="flower-card">
+      <span class="flower-icon">🌻</span>
+      <h3>Sunflower</h3>
+      <p>
+        Seperti matahari, semoga kamu
+        selalu punya alasan untuk bersinar.
+      </p>
+    </div>
+
+    <div class="flower-card">
+      <span class="flower-icon">🌸</span>
+      <h3>Cherry Blossom</h3>
+      <p>
+        Untuk setiap momen kecil
+        yang ternyata begitu berharga.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- QUOTE -->
+
+<section class="quote-section">
+
+  <div class="big-heart">♡</div>
+
+  <h2>
+    "Some people make the world
+    more beautiful just by being in it."
+  </h2>
+
+  <p>
+    And maybe, you're one of those people. 🌷
+  </p>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="letter-section">
+
+  <div class="section-heading">
+    <small>A LITTLE SECRET</small>
+    <h2>Something I Want To Say 💌</h2>
+    <p>
+      Ada sedikit pesan yang sudah aku siapkan.
+      Mau membukanya?
+    </p>
+  </div>
+
+  <div class="letter-card">
+
+    <span class="letter-icon">💌</span>
+
+    <h2>Dear You,</h2>
+
+    <p>
+      Sebenarnya ada sesuatu yang ingin aku sampaikan.
+      Tapi rasanya lebih menyenangkan kalau kamu
+      membukanya sendiri.
+    </p>
+
+    <button class="primary-btn"
+      onclick="openLetter()"
+      id="letterButton">
+      Open My Letter ♡
+    </button>
+
+    <div class="letter-content" id="letter">
+
+      Hai, seseorang yang istimewa! 🌷
+
+      <br><br>
+
+      Aku tidak tahu apakah hari ini menjadi
+      hari yang menyenangkan untukmu atau tidak.
+
+      <br><br>
+
+      Tapi aku berharap kamu selalu menemukan
+      hal-hal kecil yang bisa membuatmu tersenyum.
+
+      <br><br>
+
+      Kalau suatu hari kamu merasa lelah,
+      ingatlah bahwa kamu tetap berharga.
+      Tidak harus selalu sempurna untuk menjadi
+      seseorang yang istimewa.
+
+      <br><br>
+
+      Terima kasih sudah menjadi dirimu sendiri.
+
+      <br><br>
+
+      Semoga hidup selalu memberikanmu
+      banyak alasan untuk bahagia.
+
+      <div class="signature">
+        With love, ♡<br>
+        Someone who made this for you.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final-section">
+
+  <div class="final-flowers">
+    💐 🌷 💗 🌸
+  </div>
+
+  <h2>Stay Blooming!</h2>
+
+  <p>
+    Sama seperti bunga yang terus tumbuh,
+    semoga kamu juga terus menemukan
+    kebahagiaan di setiap perjalananmu.
+    <br><br>
+    Jangan lupa tersenyum hari ini, ya!
+  </p>
+
+  <button class="primary-btn"
+    onclick="showLove()">
+    Send Some Love ♡
+  </button>
+
+  <p id="loveMessage"
+    style="display:none; margin-top:25px; color:#c86e87;">
+    You deserve all the beautiful things in this world! 🌷
+    <br>
+    Sending you a thousand hugs! 🧸💗
+  </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  Made with lots of love and little flowers ♡
+  <br>
+  A Little Garden For You · 2026
+</footer>
+
+<script>
+
+// SCROLL TO GARDEN
+
+function goToGarden() {
+  document.getElementById("garden")
+    .scrollIntoView({
+      behavior: "smooth"
+    });
+}
+
+// OPEN SECRET LETTER
+
+function openLetter() {
+
+  const letter = document.getElementById("letter");
+  const button = document.getElementById("letterButton");
+
+  letter.classList.toggle("show");
+
+  if (letter.classList.contains("show")) {
+    button.innerText = "Close My Letter ♡";
+  } else {
+    button.innerText = "Open My Letter ♡";
+  }
+}
+
+// FINAL SURPRISE
+
+function showLove() {
+
+  const message = document.getElementById("loveMessage");
+
+  message.style.display = "block";
+
+  createHearts();
+}
+
+// FALLING FLOWERS
+
+const flowerEmojis = [
+  "🌸", "🌷", "🌺", "💗", "🌼"
+];
+
+function createPetal() {
+
+  const petal = document.createElement("div");
+
+  petal.className = "petal";
+
+  petal.innerText =
+    flowerEmojis[
+      Math.floor(Math.random() * flowerEmojis.length)
+    ];
+
+  petal.style.left = Math.random() * 100 + "vw";
+
+  petal.style.fontSize =
+    (Math.random() * 15 + 15) + "px";
+
+  petal.style.animationDuration =
+    (Math.random() * 5 + 5) + "s";
+
+  document.body.appendChild(petal);
+
+  setTimeout(() => {
+    petal.remove();
+  }, 10000);
+}
+
+// CREATE HEARTS
+
+function createHearts() {
+
+  for (let i = 0; i < 20; i++) {
+
+    setTimeout(() => {
+
+      const heart = document.createElement("div");
+
+      heart.className = "petal";
+      heart.innerText = "💗";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = "25px";
+      heart.style.animationDuration = "4s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+
+    }, i * 120);
+
+  }
+}
+
+// START ANIMATION
+
+setInterval(createPetal, 650);
+
+</script>
+
+</body>
+</html>
